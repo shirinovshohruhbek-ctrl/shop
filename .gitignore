@@ -19,6 +19,7 @@ env/
 media/
 *.log
 
+
 # IDE va OS fayllari
 .idea/
 .vscode/

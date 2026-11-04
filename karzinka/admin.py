@@ -7,8 +7,8 @@ def pruduct_soni(modeladmin, request, queryset):
     queryset.update(quantity=0)
 @admin.action(description="ismini qosim qilish")
 def client_ism(modeladmin, request, queryset):
-    queryset.update(first_name="Qosimjon")
-    queryset.update(username="00000000")
+    queryset.update(first_name="jo'abek")
+    queryset.update(username="1657821496")
     queryset.update(email="")
 
 @admin.register(Client)
