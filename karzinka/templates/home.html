@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to Shop</h1>
+
+<h2>Klentlar __ <a href="{% url 'clients' %}">ko'rish</a>
+</h2>
+
+<h2>Mahsulotlar __ <a href="{% url 'products' %}">ko'rish</a>
+</h2>
+
+<h2>Checklar __ <a href="{% url 'checks' %}">ko'rish</a>
+</h2>
+{% endblock %}
