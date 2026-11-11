@@ -1,7 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views import View
 from .models import Check, Product, Client
-
+from .forms import ClientForm , ProductForm , CheckForm
 
 class HomeView(View):
     def get(self, request):
@@ -39,5 +39,27 @@ class ClientView(View):
             'client/client.html',
             {
                 'clients': clients,
+            }
+        )
+class CreateClientView(View):
+    def get(self, request):
+        form = ClientForm()
+        return render(
+            request,
+            'client/create_client.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = ClientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('clients')
+        return render(
+            request,
+            'client/create_client.html',
+            {
+                'form': form,
             }
         )
