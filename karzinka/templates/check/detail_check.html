@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}
+       Detail client
+{% endblock %}
+
+{% block content %}
+
+<h1> check haqida to'liq ma'lumot </h1>
+
+<h1 style="color: green">
+    {{ client.first_name }}
+    {{ client.last_name }}
+
+</h1>
+<h2 style="background: lightcoral">
+{{ client.email }}
+
+</h2>
+<h1>
+{{ client.phone }}
+
+</h1>
+<a href="{% url 'checks' %}">orqaga qaytish</a>
+
+<h2>Home __ <a href="{% url 'home' %}">home</a>
+</h2>
+
+{% endblock %}

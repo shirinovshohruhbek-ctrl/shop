@@ -1,39 +1,47 @@
 {% extends 'base.html' %}
 
-{% block title %} Check {% endblock %}
+{% block title %}
+    clients
+{% endblock %}
 
 {% block content %}
 
-<h1>Cheklar ro'yxatini ko'ring</h1>
+<h1> Checklar ro'yxati </h1>
+
+<form>
+    <input name="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
 
 <ol>
-   {% for check in checks %}
-      <li>
-         {{ check.client.username }}
-         {{ check.product.name }}
-      </li>
-   {% endfor %}
+    {% for check in checks %}
+        <li>
+            <a href="{% url 'check_detail' check.pk %}">
+                {{ check.first_name }}
+            </a>
+            {{ check.last_name  }}
+        </li>
+    {% endfor %}
 </ol>
 
-<h2>
-   Klentlar
-</h2> 
-<h2>
-   Mahsulotlar
-</h2>
-<h2>
-   Checklar
+<form action="{% url 'create_check' %}">
+    <button>
+        new check
+    </button>
+</form>
+
+<h2>Mahsulotlar __ <a href="{% url 'products' %}">ko'rish</a>
 </h2>
 
 <h2>Klentlar __ <a href="{% url 'clients' %}">ko'rish</a>
 </h2>
 
-<h2>Mahsulotlar __ <a href="{% url 'products' %}">ko'rish</a>
-</h2>
-
-<h2>Home __ <a href="{% url 'home' %}">home</a>
-</h2>
-
-
+<form action="{% url 'home' %}">
+    <button>
+        uy
+    </button>
+</form>
 
 {% endblock %}

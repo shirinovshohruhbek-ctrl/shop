@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import render, redirect
 from django.views import View
 from .models import Check, Product, Client
@@ -20,6 +21,38 @@ class CheckView(View):
                 'checks': checks,
             }
         )
+class DetailCheckView(View):
+    def get(self, request, pk):
+        check = Check.objects.get(pk=pk)
+        return render(
+            request,
+            'client/detail_client.html',
+            {
+                'client': check,
+            }
+        )
+class CreateCheckView(View):
+    def get(self, request):
+        form = Check()
+        return render(
+            request,
+            'check/create_check.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = CheckForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('checks')
+        return render(
+            request,
+            'check/create_check.html',
+            {
+                'form': form,
+            }
+        )
 
 class ProductView(View):
     def get(self, request):
@@ -31,14 +64,65 @@ class ProductView(View):
                 'products': products,
             }
         )
+class DetailProductView(View):
+    def get(self, request, pk):
+        product = Product.objects.get(pk=pk)
+        return render(
+            request,
+            'client/detail_client.html',
+            {
+                'client': product,
+            }
+        )
+class CreateProductView(View):
+    def get(self, request):
+        form = Product()
+        return render(
+            request,
+            'product/create_product.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('products')
+        return render(
+            request,
+            'product/create_product.html',
+            {
+                'form': form,
+            }
+        )
 class ClientView(View):
     def get(self, request):
-        clients = Client.objects.all()
+        search = request.GET.get('search', '')
+        if search:
+            clients = Client.objects.filter(
+                Q(first_name__icontains=search) |
+                Q(last_name__icontains=search) |
+                Q(email__icontains=search)
+            )
+        else:
+            clients = Client.objects.all()
         return render(
             request,
             'client/client.html',
             {
                 'clients': clients,
+                'search': search,
+            }
+        )
+class DetailClientView(View):
+    def get(self, request, pk):
+        client = Client.objects.get(pk=pk)
+        return render(
+            request,
+            'client/detail_client.html',
+            {
+                'client': client,
             }
         )
 class CreateClientView(View):
