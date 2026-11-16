@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>{%  block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
 <body>
 {% block content %}
 {% endblock %}
+
+
+<form action="{% url 'home' %}">
+  <button class="btn-outline theme-accent">Uy</button>
+</form>
+
 </body>
 </html>

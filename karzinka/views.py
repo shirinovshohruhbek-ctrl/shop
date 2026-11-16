@@ -33,7 +33,7 @@ class DetailCheckView(View):
         )
 class CreateCheckView(View):
     def get(self, request):
-        form = Check()
+        form = CheckForm()
         return render(
             request,
             'check/create_check.html',
@@ -76,7 +76,7 @@ class DetailProductView(View):
         )
 class CreateProductView(View):
     def get(self, request):
-        form = Product()
+        form = ProductForm()
         return render(
             request,
             'product/create_product.html',

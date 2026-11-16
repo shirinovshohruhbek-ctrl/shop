@@ -10,16 +10,16 @@
 
 <form>
     <input name="search" value="{{ search }}">
-    <button>
-        search
-    </button>
+
+    <button class="btn-subtle theme-warning"> search </button>
+
 </form>
 
 <ol>
     {% for check in checks %}
         <li>
             <a href="{% url 'check_detail' check.pk %}">
-                {{ check.first_name }}
+                {{ check.client.first_name }}
             </a>
             {{ check.last_name  }}
         </li>
@@ -27,9 +27,9 @@
 </ol>
 
 <form action="{% url 'create_check' %}">
-    <button>
-        new check
-    </button>
+
+    <button class="btn-solid btn-styled theme-accent"> new check </button>
+
 </form>
 
 <h2>Mahsulotlar __ <a href="{% url 'products' %}">ko'rish</a>
@@ -37,11 +37,5 @@
 
 <h2>Klentlar __ <a href="{% url 'clients' %}">ko'rish</a>
 </h2>
-
-<form action="{% url 'home' %}">
-    <button>
-        uy
-    </button>
-</form>
 
 {% endblock %}
