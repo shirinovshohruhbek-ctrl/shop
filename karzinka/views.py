@@ -26,9 +26,9 @@ class DetailCheckView(View):
         check = Check.objects.get(pk=pk)
         return render(
             request,
-            'check/check_detail.html',
+            'check/detail_check.html',
             {
-                'client': check,
+                'check': check,
             }
         )
 class CreateCheckView(View):
@@ -69,9 +69,9 @@ class DetailProductView(View):
         product = Product.objects.get(pk=pk)
         return render(
             request,
-            'product/product_detail.html',
+            'product/detail_product.html',
             {
-                'client': product,
+                'product': product,
             }
         )
 class CreateProductView(View):
