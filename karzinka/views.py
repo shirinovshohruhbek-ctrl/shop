@@ -26,7 +26,7 @@ class DetailCheckView(View):
         check = Check.objects.get(pk=pk)
         return render(
             request,
-            'client/detail_client.html',
+            'check/check_detail.html',
             {
                 'client': check,
             }
@@ -69,7 +69,7 @@ class DetailProductView(View):
         product = Product.objects.get(pk=pk)
         return render(
             request,
-            'client/detail_client.html',
+            'product/product_detail.html',
             {
                 'client': product,
             }
@@ -147,3 +147,6 @@ class CreateClientView(View):
                 'form': form,
             }
         )
+
+
+
