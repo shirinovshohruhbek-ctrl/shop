@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.shortcuts import render, redirect
 from django.views import View
@@ -31,7 +32,7 @@ class DetailCheckView(View):
                 'check': check,
             }
         )
-class CreateCheckView(View):
+class CreateCheckView(LoginRequiredMixin,View):
     def get(self, request):
         form = CheckForm()
         return render(
@@ -74,7 +75,7 @@ class DetailProductView(View):
                 'product': product,
             }
         )
-class CreateProductView(View):
+class CreateProductView(LoginRequiredMixin,View):
     def get(self, request):
         form = ProductForm()
         return render(
@@ -96,7 +97,7 @@ class CreateProductView(View):
                 'form': form,
             }
         )
-class ClientView(View):
+class ClientView(LoginRequiredMixin,View):
     def get(self, request):
         search = request.GET.get('search', '')
         if search:
@@ -125,7 +126,7 @@ class DetailClientView(View):
                 'client': client,
             }
         )
-class CreateClientView(View):
+class CreateClientView(LoginRequiredMixin, View):
     def get(self, request):
         form = ClientForm()
         return render(

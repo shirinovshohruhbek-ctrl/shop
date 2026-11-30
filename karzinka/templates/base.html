@@ -6,6 +6,17 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
 </head>
 <body>
+
+{% if user.is_authenticated %}
+    <p>Salom, {{ user.username }}!</p>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Chiqish</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Tizimga kirish</a>
+{% endif %}
+
 {% block content %}
 {% endblock %}
 
