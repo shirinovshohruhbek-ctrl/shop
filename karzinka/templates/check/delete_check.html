@@ -18,7 +18,7 @@
 <br>
 <br>
 
-<form method="post" action="{% url 'delete_check' check.pk %}" onsubmit="return confirm(&quot;O'chiraymi?&quot;);">
+<form method="post" action="{% url 'delete_check' check.pk %}" onsubmit="return ">
     {% csrf_token %}
     <button type="submit">delete</button>
 </form>
