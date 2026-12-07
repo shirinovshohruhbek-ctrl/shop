@@ -30,4 +30,11 @@
 </h1>
 <a href="{% url 'products' %}">orqaga qaytish</a>
 
+<form action="{% url 'delete_product' product.pk %}">
+    <br>
+    <button>
+        delete
+    </button>
+</form>
+
 {% endblock %}

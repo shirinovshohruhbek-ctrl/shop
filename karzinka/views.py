@@ -1,9 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
 from .models import Check, Product, Client
-from .forms import ClientForm , ProductForm , CheckForm
+from .forms import ClientForm, ProductForm, CheckForm
+
 
 class HomeView(View):
     def get(self, request):
@@ -12,92 +13,9 @@ class HomeView(View):
             'home.html',
         )
 
-class CheckView(View):
-    def get(self, request):
-        checks = Check.objects.all()
-        return render(
-            request,
-            'check/check.html',
-            {
-                'checks': checks,
-            }
-        )
-class DetailCheckView(View):
-    def get(self, request, pk):
-        check = Check.objects.get(pk=pk)
-        return render(
-            request,
-            'check/detail_check.html',
-            {
-                'check': check,
-            }
-        )
-class CreateCheckView(LoginRequiredMixin,View):
-    def get(self, request):
-        form = CheckForm()
-        return render(
-            request,
-            'check/create_check.html',
-            {
-                'form': form,
-            }
-        )
-    def post(self, request):
-        form = CheckForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('checks')
-        return render(
-            request,
-            'check/create_check.html',
-            {
-                'form': form,
-            }
-        )
 
-class ProductView(View):
-    def get(self, request):
-        products = Product.objects.all()
-        return render(
-            request,
-            'product/product.html',
-            {
-                'products': products,
-            }
-        )
-class DetailProductView(View):
-    def get(self, request, pk):
-        product = Product.objects.get(pk=pk)
-        return render(
-            request,
-            'product/detail_product.html',
-            {
-                'product': product,
-            }
-        )
-class CreateProductView(LoginRequiredMixin,View):
-    def get(self, request):
-        form = ProductForm()
-        return render(
-            request,
-            'product/create_product.html',
-            {
-                'form': form,
-            }
-        )
-    def post(self, request):
-        form = ProductForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('products')
-        return render(
-            request,
-            'product/create_product.html',
-            {
-                'form': form,
-            }
-        )
-class ClientView(LoginRequiredMixin,View):
+# clientlar royxati:
+class ClientView(LoginRequiredMixin, View):
     def get(self, request):
         search = request.GET.get('search', '')
         if search:
@@ -116,6 +34,8 @@ class ClientView(LoginRequiredMixin,View):
                 'search': search,
             }
         )
+
+
 class DetailClientView(View):
     def get(self, request, pk):
         client = Client.objects.get(pk=pk)
@@ -126,6 +46,8 @@ class DetailClientView(View):
                 'client': client,
             }
         )
+
+
 class CreateClientView(LoginRequiredMixin, View):
     def get(self, request):
         form = ClientForm()
@@ -136,6 +58,7 @@ class CreateClientView(LoginRequiredMixin, View):
                 'form': form,
             }
         )
+
     def post(self, request):
         form = ClientForm(request.POST)
         if form.is_valid():
@@ -150,4 +73,152 @@ class CreateClientView(LoginRequiredMixin, View):
         )
 
 
+class DeleteClientView(View):
+    def get(self, request, pk):
+        client = get_object_or_404(Client, pk=pk)
+        return render(
+            request,
+            'client/delete_client.html',
+            {
+                'client': client,
+            }
+        )
 
+    def post(self, request, pk):
+        client = get_object_or_404(Client, pk=pk)
+        client.delete()
+        return redirect('clients')
+
+
+# productlar royxati:
+class ProductView(View):
+    def get(self, request):
+        products = Product.objects.all()
+        return render(
+            request,
+            'product/product.html',
+            {
+                'products': products,
+            }
+        )
+
+
+class DetailProductView(View):
+    def get(self, request, pk):
+        product = Product.objects.get(pk=pk)
+        return render(
+            request,
+            'product/detail_product.html',
+            {
+                'product': product,
+            }
+        )
+
+
+class CreateProductView(LoginRequiredMixin, View):
+    def get(self, request):
+        form = ProductForm()
+        return render(
+            request,
+            'product/create_product.html',
+            {
+                'form': form,
+            }
+        )
+
+    def post(self, request):
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('products')
+        return render(
+            request,
+            'product/create_product.html',
+            {
+                'form': form,
+            }
+        )
+
+
+class DeleteProductView(View):
+    def get(self, request, pk):
+        product = get_object_or_404(Product, pk=pk)
+        return render(
+            request,
+            'product/delete_product.html',
+            {
+                'product': product,
+            }
+        )
+
+    def post(self, request, pk):
+        product = get_object_or_404(Product, pk=pk)
+        product.delete()
+        return redirect('products')
+
+
+# cheklar royxati:
+class CheckView(View):
+    def get(self, request):
+        checks = Check.objects.all()
+        return render(
+            request,
+            'check/check.html',
+            {
+                'checks': checks,
+            }
+        )
+
+
+class DetailCheckView(View):
+    def get(self, request, pk):
+        check = Check.objects.get(pk=pk)
+        return render(
+            request,
+            'check/detail_check.html',
+            {
+                'check': check,
+            }
+        )
+
+
+class CreateCheckView(LoginRequiredMixin, View):
+    def get(self, request):
+        form = CheckForm()
+        return render(
+            request,
+            'check/create_check.html',
+            {
+                'form': form,
+            }
+        )
+
+    def post(self, request):
+        form = CheckForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('checks')
+        return render(
+            request,
+            'check/create_check.html',
+            {
+                'form': form,
+            }
+        )
+
+
+class DeleteCheckView(View):
+    def get(self, request, pk):
+        check = get_object_or_404(Check, pk=pk)
+        return render(
+            request,
+            'check/delete_check.html',
+            {
+                'check': check,
+            }
+        )
+
+    def post(self, request, pk):
+        check = get_object_or_404(Check, pk=pk)
+        check.delete()
+        return redirect('checks')

@@ -25,5 +25,12 @@
 
 </h1>
 <a href="{% url 'clients' %}"> orqaga qaytish </a>
+<br>
+<hr>
+<form action="{% url 'delete_client' client.pk %}">
+    <button>
+        delete
+    </button>
+</form>
 
 {% endblock %}

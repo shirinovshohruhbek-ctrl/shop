@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+       Delete product
+{% endblock %}
+
+{% block content %}
+
+<h1> product haqida ma'lumotlarini o'chirish </h1>
+<div style="color: blue">
+    {{ product.quality }}
+    <br>
+    {{ product.name }}
+    <hr>
+    {{ product.price }}
+    <br>
+    {{ product.quantity }}
+    <hr>
+    {{ product.description }}
+</div>
+
+<h2 style="background: brown">
+    {{ product.email }}
+</h2>
+<h1>
+    {{ product.phone }}
+</h1>
+
+<a href="{% url 'products' %}">orqaga qaytish</a>
+<br>
+<br>
+
+<form method="post" action="{% url 'delete_product' product.pk %}" onsubmit="return confirm(&quot;O'chiraymi?&quot;);">
+    {% csrf_token %}
+    <button type="submit">delete</button>
+</form>
+
+{% endblock %}

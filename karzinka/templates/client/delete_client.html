@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Klent ma'lumotlarini o'chirish</h1>
+
+    <h2 style="background: chocolate;">
+        {{ client.email }}
+    </h2>
+
+    <h1>
+        {{ client.phone }}
+    </h1>
+
+    <a href="{% url 'clients' %}">orqaga qaytish</a>
+
+    <form method="post" onsubmit="return confirm">
+        {% csrf_token %}
+        <br>
+        <br>
+        <button type="submit">delete</button>
+    </form>
+{% endblock %}

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}
-       Detail client
+       Detail check
 {% endblock %}
 
 {% block content %}
@@ -11,9 +11,8 @@
 <h1 style="color: green">
     {{ check.client }}
     <br>
-    <hr>
-    {{ check.product }}
 
+    {{ check.product }}
 </h1>
 <h2 style="background: lightcoral">
 {{ client.email }}
@@ -24,5 +23,12 @@
 
 </h1>
 <a href="{% url 'checks' %}">orqaga qaytish</a>
+
+<form action="{% url 'delete_check' check.pk %}">
+    <br>
+    <button>
+        delete
+    </button>
+</form>
 
 {% endblock %}
