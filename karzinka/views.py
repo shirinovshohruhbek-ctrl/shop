@@ -89,6 +89,25 @@ class DeleteClientView(View):
         client.delete()
         return redirect('clients')
 
+class UpdateClientView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        client = get_object_or_404(Client, pk=pk)
+        form = ClientForm(instance=client)
+        return render(
+            request,
+            'client/update_client.html',
+            {
+                'form': form,
+                'client': client,
+            }
+        )
+    def post(self, request, pk):
+        client = get_object_or_404(Client, pk=pk)
+        form = ClientForm(request.POST, instance=client)
+        if form.is_valid():
+            form.save()
+            return redirect('clients')
+
 
 # productlar royxati:
 class ProductView(View):
@@ -156,6 +175,25 @@ class DeleteProductView(View):
         product.delete()
         return redirect('products')
 
+class UpdateProductView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        product = get_object_or_404(Client, pk=pk)
+        form = ProductForm(instance=product)
+        return render(
+            request,
+            'product/update_product.html',
+            {
+                'form': form,
+                'product': product,
+            }
+        )
+    def post(self, request, pk):
+        product = get_object_or_404(Client, pk=pk)
+        form = ProductForm(request.POST, instance=product)
+        if form.is_valid():
+            form.save()
+            return redirect('products')
+
 
 # cheklar royxati:
 class CheckView(View):
@@ -222,3 +260,22 @@ class DeleteCheckView(View):
         check = get_object_or_404(Check, pk=pk)
         check.delete()
         return redirect('checks')
+
+class UpdateCheckView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        check = get_object_or_404(Client, pk=pk)
+        form = CheckForm(instance=check)
+        return render(
+            request,
+            'client/update_client.html',
+            {
+                'form': form,
+                'check': check,
+            }
+        )
+    def post(self, request, pk):
+        check = get_object_or_404(Client, pk=pk)
+        form = CheckForm(request.POST, instance=check)
+        if form.is_valid():
+            form.save()
+            return redirect('checks')

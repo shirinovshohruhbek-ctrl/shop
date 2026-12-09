@@ -32,5 +32,11 @@
         delete
     </button>
 </form>
-
+<br>
+<br>
+<form action="{% url 'update_client' client.pk %}">
+    <button>
+        update
+    </button>
+</form>
 {% endblock %}

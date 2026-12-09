@@ -30,5 +30,13 @@
         delete
     </button>
 </form>
+<br>
+<br>
+<br>
+<form action="{% url 'update_check' check.pk %}">
+    <button>
+        update
+    </button>
+</form>
 
 {% endblock %}
