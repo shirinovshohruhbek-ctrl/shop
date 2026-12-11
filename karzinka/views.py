@@ -267,7 +267,7 @@ class UpdateCheckView(LoginRequiredMixin, View):
         form = CheckForm(instance=check)
         return render(
             request,
-            'client/update_client.html',
+            'check/update_check.html',
             {
                 'form': form,
                 'check': check,
