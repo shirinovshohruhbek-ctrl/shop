@@ -1,3 +1,5 @@
+from itertools import product
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
@@ -177,7 +179,7 @@ class DeleteProductView(View):
 
 class UpdateProductView(LoginRequiredMixin, View):
     def get(self, request, pk):
-        product = get_object_or_404(Client, pk=pk)
+        product = get_object_or_404(Product, pk=pk)
         form = ProductForm(instance=product)
         return render(
             request,
@@ -188,12 +190,19 @@ class UpdateProductView(LoginRequiredMixin, View):
             }
         )
     def post(self, request, pk):
-        product = get_object_or_404(Client, pk=pk)
+        product = get_object_or_404(Product, pk=pk)
         form = ProductForm(request.POST, instance=product)
         if form.is_valid():
             form.save()
             return redirect('products')
-
+        return render(
+            request,
+            'product/update_product.html',
+            {
+                'form': form,
+                'product': product,
+            }
+        )
 
 # cheklar royxati:
 class CheckView(View):
@@ -263,7 +272,7 @@ class DeleteCheckView(View):
 
 class UpdateCheckView(LoginRequiredMixin, View):
     def get(self, request, pk):
-        check = get_object_or_404(Client, pk=pk)
+        check = get_object_or_404(Check, pk=pk)
         form = CheckForm(instance=check)
         return render(
             request,
@@ -274,7 +283,7 @@ class UpdateCheckView(LoginRequiredMixin, View):
             }
         )
     def post(self, request, pk):
-        check = get_object_or_404(Client, pk=pk)
+        check = get_object_or_404(Check, pk=pk)
         form = CheckForm(request.POST, instance=check)
         if form.is_valid():
             form.save()

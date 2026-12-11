@@ -19,10 +19,10 @@ urlpatterns = [
     path('client/<int:pk>/update' , UpdateClientView.as_view(), name='update_client'),
 
     path('product/', ProductView.as_view(), name='products'),
-    path('product/<int:pk>', DetailProductView.as_view(), name='product_detail'),
+    path('product/<int:pk>/', DetailProductView.as_view(), name='product_detail'),
     path('product/create', CreateProductView.as_view(), name='create_product'),
-    path('product/delete/<int:pk>', DeleteProductView.as_view(), name='delete_product'),
-    path('product/update/<int:pk>', UpdateProductView.as_view(), name='update_product'),
+    path('product/<int:pk>/delete/', DeleteProductView.as_view(), name='delete_product'),
+    path('product/<int:pk>/update/', UpdateProductView.as_view(), name='update_product'),
 
     path('checks/', CheckView.as_view(), name='checks'),
     path('check/<int:pk>', DetailCheckView.as_view(), name='check_detail'),
